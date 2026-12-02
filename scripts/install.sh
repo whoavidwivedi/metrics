@@ -44,7 +44,6 @@ done
 
 [[ "$(uname -s)" == Darwin ]] || fail "macOS is required."
 command -v curl > /dev/null 2>&1 || fail "curl is required."
-[[ -x /usr/bin/jq ]] || fail "jq is required. It ships with macOS 14 and later."
 [[ -x /usr/bin/ditto ]] || fail "ditto is required."
 
 scratch="$(mktemp -d -t metrics-install)"
@@ -111,8 +110,7 @@ fi
 echo "Fetching the latest Metrics release..."
 curl "${curl_flags[@]}" --max-time 45 "${headers[@]}" "$api" -o "$scratch/release.json" \
     || fail "Could not reach GitHub. Check your connection and try again."
-tag="$(/usr/bin/jq -er '.tag_name' "$scratch/release.json")" \
-    || fail "The release metadata is missing a tag."
+tag="$(/usr/bin/plutil -extract tag_name raw "$scratch/release.json" 2>/dev/null || true)"
 [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail "Unexpected release tag: $tag"
 version="${tag#v}"
 
@@ -138,12 +136,25 @@ if [[ "$installed_version" == "$version" && "$reinstall" != true && "$dry_run" !
     echo "The installed copy of Metrics $version failed verification. Reinstalling."
 fi
 
+asset_count="$(/usr/bin/plutil -extract assets raw "$scratch/release.json" 2>/dev/null || true)"
+[[ "$asset_count" =~ ^[0-9]+$ ]] || fail "The release metadata is missing its assets."
+
+has_asset() {
+    local wanted_name="$1" wanted_url="$2" index name url
+    for ((index = 0; index < asset_count; index++)); do
+        name="$(/usr/bin/plutil -extract "assets.$index.name" raw "$scratch/release.json" 2>/dev/null || true)"
+        url="$(/usr/bin/plutil -extract "assets.$index.browser_download_url" raw "$scratch/release.json" 2>/dev/null || true)"
+        if [[ "$name" == "$wanted_name" && "$url" == "$wanted_url" ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
 archive="Metrics-$tag-macOS.zip"
 for name in "$archive" SHA256SUMS.txt; do
     url="https://github.com/$repo/releases/download/$tag/$name"
-    /usr/bin/jq -e --arg name "$name" --arg url "$url" \
-        'any(.assets[]; .name == $name and .browser_download_url == $url)' "$scratch/release.json" > /dev/null \
-        || fail "Release $tag is missing $name."
+    has_asset "$name" "$url" || fail "Release $tag is missing $name."
     limits=(--max-time 45 --retry-max-time 90)
     if [[ "$name" == "$archive" ]]; then
         limits=(--max-time 300 --retry-max-time 600)
