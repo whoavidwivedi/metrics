@@ -107,6 +107,9 @@ final class UpdateManager: ObservableObject {
                 let update = try await self.fetchLatestRelease()
                 self.lastCheckedAt = Date()
 
+                // An install may have started while the request was in flight.
+                guard self.installTask == nil else { return }
+
                 guard let installed = SemanticVersion(self.installedVersion),
                       let latest = SemanticVersion(update.version) else {
                     throw UpdateError.invalidVersion(update.version)
@@ -384,11 +387,11 @@ final class UpdateManager: ObservableObject {
         )
         let scriptURL = staged.scratch.appendingPathComponent("install-update.sh")
         let logURL = staged.scratch.appendingPathComponent("install-update.log")
-        FileManager.default.createFile(atPath: logURL.path, contents: nil)
+        _ = FileManager.default.createFile(atPath: logURL.path, contents: nil)
 
         let script = #"""
         #!/bin/sh
-        set -eu
+        set -u
 
         pid="$1"
         destination="$2"
@@ -404,7 +407,10 @@ final class UpdateManager: ObservableObject {
 
         if [ -e "$destination" ]; then
             rm -rf "$backup"
-            mv "$destination" "$backup"
+            if ! mv "$destination" "$backup"; then
+                /usr/bin/open "$destination" >>"$log" 2>&1 || true
+                exit 1
+            fi
         fi
 
         if /usr/bin/ditto "$replacement" "$destination" >>"$log" 2>&1; then

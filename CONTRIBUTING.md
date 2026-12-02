@@ -20,8 +20,9 @@ before contributing.
    neutral tokens in `Theme.swift`. Accent colors belong to data, never to
    titles, surfaces or chrome. Avoid ad-hoc gradients and shadows.
 4. **No surprises.** No analytics, no telemetry, no permissions and no network
-   requests beyond the GitHub release check. Automatic checks stay optional and
-   the app never downloads an update without the user pressing the button.
+   requests beyond the explicit GitHub update path. Automatic checks stay
+   optional and the app never downloads an update without the user pressing the
+   button.
 5. **Zero warnings.** Builds must be clean under the project's Swift settings.
 
 ---

@@ -13,9 +13,10 @@ Metrics receives fixes for the latest minor release:
 
 Metrics is designed to be auditable and quiet:
 
-- **One update endpoint.** The app has no analytics or telemetry. Its only
+- **One update endpoint.** The app has no analytics or telemetry. Its automatic
   outbound request is an unauthenticated read of the GitHub Releases API, used to
-  discover a newer version. Automatic checks can be disabled from the gear menu.
+  discover a newer version. The release download happens only after the user
+  presses the update button. Automatic checks can be disabled from the gear menu.
 - **No special permissions.** It reads CPU, memory, disk and temperature data
   through public Mach, Foundation and IOKit interfaces. It does not install
   kernel extensions, run helpers or request accessibility access.

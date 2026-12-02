@@ -424,7 +424,6 @@ struct UpdateBanner: View {
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .strokeBorder(Tokens.border, lineWidth: 1)
         )
-        .accessibilityElement(children: .combine)
     }
 }
 
