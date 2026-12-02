@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     name: Build universal app
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
 
     steps:
@@ -26,6 +26,7 @@ jobs:
       - name: Show toolchain
         run: |
           sw_vers
+          xcodebuild -version
           swift --version
 
       - name: Build
@@ -39,6 +40,8 @@ jobs:
           lipo "$APP/Contents/MacOS/Metrics" -verify_arch x86_64
           plutil -lint "$APP/Contents/Info.plist"
           test "$(plutil -extract CFBundleIdentifier raw "$APP/Contents/Info.plist")" = com.whoavidwivedi.metrics
+          test -f "$APP/Contents/Resources/AppIcon.icns"
+          test -f "$APP/Contents/Resources/Assets.car"
           codesign --verify --deep --strict "$APP"
 
       - name: Package release artifact
