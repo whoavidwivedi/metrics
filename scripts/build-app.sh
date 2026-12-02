@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APP="build/Metrics.app"
-BIN=".build/release/Metrics"
+BIN=".build/universal/Metrics"
 
 if [ ! -x "$BIN" ]; then
   echo "error: $BIN not found. Run 'make build' first." >&2

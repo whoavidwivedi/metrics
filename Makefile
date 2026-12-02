@@ -1,14 +1,15 @@
 CONFIG ?= release
 APP = build/Metrics.app
-BIN = .build/$(CONFIG)/Metrics
-ARCH_FLAGS ?= --arch arm64 --arch x86_64
+BIN = .build/universal/Metrics
+ARCHS ?= arm64 x86_64
 
 .PHONY: all build icon bundle run snapshot package clean
 
 all: bundle
 
 build:
-	swift build -c $(CONFIG) $(ARCH_FLAGS)
+	@chmod +x scripts/build-universal.sh
+	@scripts/build-universal.sh $(CONFIG) "$(ARCHS)"
 
 icon:
 	@mkdir -p build

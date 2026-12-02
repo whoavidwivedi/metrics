@@ -173,18 +173,18 @@ make bundle          # universal release build + app icon + bundle
 open build/Metrics.app
 ```
 
-`make bundle` produces `build/Metrics.app` and signs it ad-hoc. To build for the
-current architecture only:
+`make bundle` produces `build/Metrics.app` and signs it ad-hoc. To build for one
+architecture only:
 
 ```bash
-make bundle ARCH_FLAGS=--arch arm64
+make bundle ARCHS=arm64
 ```
 
-Or build with SwiftPM directly:
+The underlying build script can also be run directly:
 
 ```bash
-swift build -c release --arch arm64 --arch x86_64
-.build/release/Metrics --monitor
+scripts/build-universal.sh release
+.build/universal/Metrics --monitor
 ```
 
 ### Packaging
