@@ -223,7 +223,9 @@ and `--popover` for the menu bar dashboard.
 | `Sources/Metrics/MonitorView.swift` | Responsive monitor window |
 | `Sources/Metrics/WindowManager.swift` | Window lifecycle, activation policy and chrome |
 | `Sources/Metrics/AppMenu.swift` | Native gear menu |
-| `Tools/GenerateIcon.swift` | Draws the app icon and iconset |
+| `Packaging/AppIcon.icon` | Icon Composer document with layered, adaptive artwork |
+| `Tools/GenerateIcon.swift` | Draws the icon layers and the `.icns` fallback |
+| `scripts/build-icon.sh` | Compiles the icon with `actool` and `iconutil` |
 | `scripts/build-app.sh` | Assembles and signs the app bundle |
 | `scripts/package-release.sh` | Builds the release ZIP and checksum manifest |
 | `scripts/install.sh` | Verified download, install and quarantine handling |

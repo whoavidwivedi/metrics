@@ -12,10 +12,8 @@ build:
 	@scripts/build-universal.sh $(CONFIG) "$(ARCHS)"
 
 icon:
-	@mkdir -p build
-	@swift Tools/GenerateIcon.swift
-	@iconutil -c icns build/AppIcon.iconset -o build/AppIcon.icns
-	@echo "Built build/AppIcon.icns"
+	@chmod +x scripts/build-icon.sh
+	@scripts/build-icon.sh
 
 bundle: build icon
 	@chmod +x scripts/build-app.sh

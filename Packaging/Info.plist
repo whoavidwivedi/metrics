@@ -10,6 +10,8 @@
     <string>Metrics</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
+    <key>CFBundleIconName</key>
+    <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
     <string>com.whoavidwivedi.metrics</string>
     <key>CFBundleInfoDictionaryVersion</key>

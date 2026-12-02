@@ -22,6 +22,9 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Metrics"
 cp Packaging/Info.plist "$APP/Contents/Info.plist"
 cp build/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+if [ -f "build/Assets.car" ]; then
+  cp build/Assets.car "$APP/Contents/Resources/Assets.car"
+fi
 
 plutil -lint "$APP/Contents/Info.plist" >/dev/null
 

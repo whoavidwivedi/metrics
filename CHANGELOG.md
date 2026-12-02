@@ -4,6 +4,14 @@ All notable changes to Metrics are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Replaced the app icon with a layered Icon Composer document: a silver tile,
+  graphite instrument face, four-color metric ring and white indicator, with
+  automatic dark and tinted renditions plus a full `.icns` fallback.
+
 ## [1.0.0] — 2026-12-01
 
 ### Added
