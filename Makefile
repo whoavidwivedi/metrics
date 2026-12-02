@@ -1,13 +1,14 @@
 CONFIG ?= release
 APP = build/Metrics.app
 BIN = .build/$(CONFIG)/Metrics
+ARCH_FLAGS ?= --arch arm64 --arch x86_64
 
-.PHONY: all build icon bundle run snapshot clean
+.PHONY: all build icon bundle run snapshot package clean
 
 all: bundle
 
 build:
-	swift build -c $(CONFIG)
+	swift build -c $(CONFIG) $(ARCH_FLAGS)
 
 icon:
 	@mkdir -p build
@@ -29,6 +30,10 @@ snapshot: build
 	@$(BIN) --snapshot build/popover.png --popover
 	@sleep 4
 	@echo "Wrote build/snapshot.png and build/popover.png"
+
+package: bundle
+	@mkdir -p dist
+	@scripts/package-release.sh "$(APP)" "$$(/usr/bin/plutil -extract CFBundleShortVersionString raw "$(APP)/Contents/Info.plist")" dist
 
 clean:
 	rm -rf .build build

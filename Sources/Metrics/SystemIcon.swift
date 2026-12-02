@@ -28,7 +28,7 @@ enum MetricIcon: Equatable {
     }
 
     var image: NSImage? {
-        guard let type = UTType("com.user.metrics.icon." + identifier) else { return nil }
+        guard let type = UTType("com.whoavidwivedi.metrics.icon." + identifier) else { return nil }
         return NSWorkspace.shared.icon(for: type)
     }
 

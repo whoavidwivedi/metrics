@@ -11,7 +11,7 @@
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleIdentifier</key>
-    <string>com.user.metrics</string>
+    <string>com.whoavidwivedi.metrics</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleName</key>
@@ -19,9 +19,11 @@
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0</string>
+    <string>1.0.0</string>
     <key>CFBundleVersion</key>
     <string>1</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSUIElement</key>
@@ -29,14 +31,14 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Metrics 1.0</string>
+    <string>Copyright © 2026 Avi Dwivedi</string>
     <key>NSSupportsAutomaticGraphicsSwitching</key>
     <true/>
     <key>UTExportedTypeDeclarations</key>
     <array>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>com.user.metrics.icon.cpu</string>
+            <string>com.whoavidwivedi.metrics.icon.cpu</string>
             <key>UTTypeDescription</key>
             <string>Metrics CPU Icon</string>
             <key>UTTypeConformsTo</key>
@@ -58,7 +60,7 @@
         </dict>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>com.user.metrics.icon.memory</string>
+            <string>com.whoavidwivedi.metrics.icon.memory</string>
             <key>UTTypeDescription</key>
             <string>Metrics Memory Icon</string>
             <key>UTTypeConformsTo</key>
@@ -80,7 +82,7 @@
         </dict>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>com.user.metrics.icon.disk</string>
+            <string>com.whoavidwivedi.metrics.icon.disk</string>
             <key>UTTypeDescription</key>
             <string>Metrics Disk Icon</string>
             <key>UTTypeConformsTo</key>
@@ -102,7 +104,7 @@
         </dict>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>com.user.metrics.icon.thermal</string>
+            <string>com.whoavidwivedi.metrics.icon.thermal</string>
             <key>UTTypeDescription</key>
             <string>Metrics Temperature Icon</string>
             <key>UTTypeConformsTo</key>
@@ -124,7 +126,7 @@
         </dict>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>com.user.metrics.icon.thermal.warm</string>
+            <string>com.whoavidwivedi.metrics.icon.thermal.warm</string>
             <key>UTTypeDescription</key>
             <string>Metrics Warm Temperature Icon</string>
             <key>UTTypeConformsTo</key>
@@ -146,7 +148,7 @@
         </dict>
         <dict>
             <key>UTTypeIdentifier</key>
-            <string>com.user.metrics.icon.thermal.hot</string>
+            <string>com.whoavidwivedi.metrics.icon.thermal.hot</string>
             <key>UTTypeDescription</key>
             <string>Metrics Hot Temperature Icon</string>
             <key>UTTypeConformsTo</key>

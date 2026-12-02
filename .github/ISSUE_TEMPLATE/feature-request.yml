@@ -1,0 +1,58 @@
+name: Feature Request
+description: Propose an improvement to Metrics
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Metrics is intentionally limited to CPU, memory, disk and temperature. The strongest proposals make one of those four readings more accurate, more legible or more useful.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow gap
+      description: What are you trying to learn or do that Metrics does not support today?
+      placeholder: I want to understand ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior you would like and how it should feel.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing workarounds, other apps, or approaches you ruled out.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Which metric does this affect?
+      options:
+        - CPU
+        - Memory
+        - Disk
+        - Temperature
+        - Menu bar
+        - Monitor window
+        - Installation or updates
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mockups, screenshots or references.
+    validations:
+      required: false

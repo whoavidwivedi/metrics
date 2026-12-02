@@ -1,4 +1,28 @@
-.build/
-build/
+# macOS
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Xcode
+DerivedData/
+xcuserdata/
 *.xcuserstate
+
+# Build products and release archives
+build/
+dist/
+*.zip
+*.dmg
+*.pkg
+*.tar.gz
+
+# Logs and diagnostics
+*.log
+*.xcresult

@@ -1,0 +1,98 @@
+name: Bug Report
+description: Report a defect in Metrics
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Metrics. Please include enough detail to reproduce the issue.
+
+  - type: input
+    id: mac
+    attributes:
+      label: Mac model and chip
+      description: e.g. MacBook Air 15-inch (M2, 8 GB), Mac mini (M4 Pro)
+      placeholder: Mac model, chip and memory
+    validations:
+      required: true
+
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      description: e.g. macOS 27.2.1
+      placeholder: macOS 14 or later
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Metrics version
+      description: Shown in the gear menu under About Metrics
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - CPU
+        - Memory
+        - Disk
+        - Temperature
+        - Menu bar item
+        - Popover dashboard
+        - Monitor window
+        - Installer or launch
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the defect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Resize ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logs
+      description: Drag in a screenshot, or paste Console output if relevant.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I am running the latest release of Metrics.
+          required: true
+        - label: I searched existing issues for a duplicate.
+          required: true

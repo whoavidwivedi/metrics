@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build universal app
+    runs-on: macos-15
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          swift --version
+
+      - name: Build
+        run: make bundle
+
+      - name: Verify bundle
+        run: |
+          APP="build/Metrics.app"
+          test -x "$APP/Contents/MacOS/Metrics"
+          lipo "$APP/Contents/MacOS/Metrics" -verify_arch arm64
+          lipo "$APP/Contents/MacOS/Metrics" -verify_arch x86_64
+          plutil -lint "$APP/Contents/Info.plist"
+          test "$(plutil -extract CFBundleIdentifier raw "$APP/Contents/Info.plist")" = com.whoavidwivedi.metrics
+          codesign --verify --deep --strict "$APP"
+
+      - name: Package release artifact
+        run: |
+          VERSION="$(plutil -extract CFBundleShortVersionString raw build/Metrics.app/Contents/Info.plist)"
+          scripts/package-release.sh build/Metrics.app "$VERSION" dist
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Metrics-macOS
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
