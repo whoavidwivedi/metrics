@@ -341,6 +341,108 @@ struct LegendDot: View {
     }
 }
 
+/// A single, quiet row that appears only when a newer release exists. It keeps
+/// the update action in context instead of sending people to GitHub.
+struct UpdateBanner: View {
+    @ObservedObject var updates: UpdateManager
+
+    private var isWorking: Bool {
+        updates.activity == .downloading || updates.activity == .installing
+    }
+
+    private var title: String {
+        if updates.failure != nil {
+            return "Couldn’t update"
+        }
+        switch updates.activity {
+        case .downloading:
+            return "Downloading update"
+        case .installing:
+            return "Installing update"
+        default:
+            return "Update available"
+        }
+    }
+
+    private var detail: String {
+        if let failure = updates.failure {
+            return failure
+        }
+        guard let update = updates.availableUpdate else {
+            return "A newer version is available."
+        }
+        switch updates.activity {
+        case .downloading:
+            return "Metrics \(update.version) · verifying download"
+        case .installing:
+            return "Metrics \(update.version) · restarting"
+        default:
+            return "Metrics \(update.version) is ready to install."
+        }
+    }
+
+    var body: some View {
+        HStack(spacing: 9) {
+            Image(systemName: updates.failure == nil ? "arrow.down.circle.fill" : "exclamationmark.triangle.fill")
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(Tokens.foreground)
+                .frame(width: 16, height: 16)
+                .accessibilityHidden(true)
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title)
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(Tokens.foreground)
+                Text(detail)
+                    .font(.system(size: 10.5))
+                    .foregroundStyle(Tokens.mutedForeground)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+            }
+
+            Spacer(minLength: 4)
+
+            if isWorking {
+                ProgressView()
+                    .controlSize(.small)
+                    .tint(Tokens.mutedForeground)
+                    .scaleEffect(0.8)
+            } else {
+                Button(updates.failure == nil ? "Update" : "Try Again") {
+                    updates.installAvailableUpdate()
+                }
+                .buttonStyle(UpdateButtonStyle())
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Tokens.card)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .strokeBorder(Tokens.border, lineWidth: 1)
+        )
+        .accessibilityElement(children: .combine)
+    }
+}
+
+private struct UpdateButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(Tokens.background)
+            .padding(.horizontal, 9)
+            .padding(.vertical, 4)
+            .background(
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .fill(Tokens.foreground.opacity(configuration.isPressed ? 0.78 : 1))
+            )
+            .contentShape(Rectangle())
+    }
+}
+
 struct FooterIconButton: View {
     let icon: String
     let action: () -> Void

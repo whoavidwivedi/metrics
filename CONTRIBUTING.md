@@ -1,8 +1,8 @@
 # Contributing to Metrics
 
 Thanks for helping improve Metrics. It is a deliberately small app: one native
-process, four metrics, no network access and no third-party dependencies. Please
-keep changes in that spirit.
+process, four metrics, one update endpoint and no third-party dependencies.
+Please keep changes in that spirit.
 
 Read the [Code of Conduct](CODE_OF_CONDUCT.md) and [Security Policy](SECURITY.md)
 before contributing.
@@ -19,8 +19,9 @@ before contributing.
 3. **Calm by default.** Surfaces and typography come from the `base-mira`
    neutral tokens in `Theme.swift`. Accent colors belong to data, never to
    titles, surfaces or chrome. Avoid ad-hoc gradients and shadows.
-4. **No surprises.** No analytics, no telemetry, no network requests, no
-   permissions. The installer is the only network-facing artifact.
+4. **No surprises.** No analytics, no telemetry, no permissions and no network
+   requests beyond the GitHub release check. Automatic checks stay optional and
+   the app never downloads an update without the user pressing the button.
 5. **Zero warnings.** Builds must be clean under the project's Swift settings.
 
 ---

@@ -13,8 +13,9 @@ Metrics receives fixes for the latest minor release:
 
 Metrics is designed to be auditable and quiet:
 
-- **No network access.** The app never makes outbound requests. It contains no
-  analytics, telemetry or update client.
+- **One update endpoint.** The app has no analytics or telemetry. Its only
+  outbound request is an unauthenticated read of the GitHub Releases API, used to
+  discover a newer version. Automatic checks can be disabled from the gear menu.
 - **No special permissions.** It reads CPU, memory, disk and temperature data
   through public Mach, Foundation and IOKit interfaces. It does not install
   kernel extensions, run helpers or request accessibility access.
@@ -23,17 +24,19 @@ Metrics is designed to be auditable and quiet:
 - **Single process.** No login helper or background daemon. Launch at Login uses
   `SMAppService` and can be removed from System Settings.
 - **Verified distribution.** Release archives are published with a SHA-256
-  checksum. The installer verifies the archive checksum, bundle identifier,
-  version and code signature before replacing an installed copy.
+  checksum. Both the installer and the in-app updater verify the archive
+  checksum, bundle identifier, version and code signature before replacing an
+  installed copy. A failed update restores the previous app.
 
 ### Code signing
 
-Metrics 1.0.0 is ad-hoc signed rather than notarized with an Apple Developer ID.
-The installer removes the `com.apple.quarantine` attribute from the installed
-copy so macOS can open it. This is a local, per-app action: it never disables
-Gatekeeper system-wide, never uses `sudo`, and never asks for elevated
-permissions. The installer can be inspected in
-[`scripts/install.sh`](scripts/install.sh) before it is run.
+Metrics 1.0.1 is ad-hoc signed rather than notarized with an Apple Developer ID.
+The installer and in-app updater remove the `com.apple.quarantine` attribute from
+the installed copy so macOS can open it. This is a local, per-app action: it never
+disables Gatekeeper system-wide, never uses `sudo`, and never asks for elevated
+permissions. Both paths can be inspected in
+[`scripts/install.sh`](scripts/install.sh) and
+[`UpdateManager.swift`](Sources/Metrics/UpdateManager.swift) before they run.
 
 ## Reporting a vulnerability
 

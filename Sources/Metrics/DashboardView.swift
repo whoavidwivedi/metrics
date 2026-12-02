@@ -3,10 +3,18 @@ import AppKit
 
 struct DashboardView: View {
     @ObservedObject var store: MetricsStore
+    @ObservedObject private var updates = UpdateManager.shared
 
     var body: some View {
         VStack(spacing: 0) {
             header
+
+            if updates.hasUpdate {
+                UpdateBanner(updates: updates)
+                    .padding(.horizontal, 8)
+                    .padding(.bottom, 8)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
 
             VStack(spacing: 2) {
                 cpuRow
@@ -20,6 +28,7 @@ struct DashboardView: View {
         }
         .frame(width: 320)
         .background(Tokens.background)
+        .animation(.smooth(duration: 0.24), value: updates.hasUpdate)
         .onAppear { store.refreshNow() }
     }
 

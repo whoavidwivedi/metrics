@@ -120,6 +120,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
+        UpdateManager.shared.start()
+
         if CommandLine.arguments.contains("--monitor") {
             Task { @MainActor in
                 WindowManager.shared.show()

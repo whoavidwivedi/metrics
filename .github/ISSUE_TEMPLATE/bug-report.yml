@@ -31,7 +31,7 @@ body:
     attributes:
       label: Metrics version
       description: Shown in the gear menu under About Metrics
-      placeholder: v1.0.0
+      placeholder: v1.0.1
     validations:
       required: true
 
@@ -48,6 +48,7 @@ body:
         - Popover dashboard
         - Monitor window
         - Installer or launch
+        - Update check or install
         - Other
     validations:
       required: true

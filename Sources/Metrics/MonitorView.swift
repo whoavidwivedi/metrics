@@ -174,6 +174,7 @@ struct MonitorLayout {
 
 struct MonitorView: View {
     @ObservedObject var store: MetricsStore
+    @ObservedObject private var updates = UpdateManager.shared
 
     var body: some View {
         GeometryReader { proxy in
@@ -181,6 +182,10 @@ struct MonitorView: View {
 
             VStack(alignment: .leading, spacing: layout.sectionSpacing) {
                 header(layout)
+                if updates.hasUpdate {
+                    UpdateBanner(updates: updates)
+                        .transition(.opacity.combined(with: .move(edge: .top)))
+                }
                 grid(layout)
                 if layout.showsCharts {
                     footer(layout)
@@ -190,6 +195,7 @@ struct MonitorView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
         .background(Tokens.background)
+        .animation(.smooth(duration: 0.24), value: updates.hasUpdate)
     }
 
     // MARK: - Header

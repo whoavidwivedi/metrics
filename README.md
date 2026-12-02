@@ -24,9 +24,10 @@
 </p>
 
 Metrics is one Swift process that lives in the menu bar and nothing else. It has
-no Dock icon, no helper daemons, no analytics, no network access and no permission
-prompts. Every reading comes from public macOS interfaces: Mach host statistics,
-volume resource values and the AppleSMC.
+no Dock icon, no helper daemons, no analytics and no permission prompts. Every
+reading comes from public macOS interfaces: Mach host statistics, volume resource
+values and the AppleSMC. Its only outbound traffic is the update check and, when
+you press the update button, the release download from GitHub.
 
 ---
 
@@ -52,6 +53,10 @@ volume resource values and the AppleSMC.
   scale and match the OS in both appearances.
 - **Menu bar only** — no Dock icon and no background services. Launch at Login is
   opt-in through `SMAppService`.
+- **In-place updates** — Metrics checks GitHub Releases in the background. When a
+  newer build exists, the popover and monitor window show an “Update available”
+  row with an update button. The download is checked against `SHA256SUMS.txt`,
+  verified as a signed Metrics bundle, then swapped in and relaunched.
 
 ## Install
 
@@ -87,7 +92,7 @@ system-wide. The installer is short and readable:
 
 ### Manual install
 
-Download `Metrics-v1.0.0-macOS.zip` from
+Download `Metrics-v1.0.1-macOS.zip` from
 [Releases](https://github.com/whoavidwivedi/metrics/releases/latest), unzip it, and
 move `Metrics.app` to `/Applications`. If macOS blocks the first launch, clear the
 download flag yourself:
@@ -108,12 +113,37 @@ open /Applications/Metrics.app
 Click the menu bar item to open the dashboard.
 
 - **Monitor** opens the resizable monitor window.
-- **Gear** opens Launch at Login, About Metrics and Activity Monitor.
+- **Gear** opens Launch at Login, About Metrics, Activity Monitor, update checks
+  and Quit.
 - **Quit** exits the app.
+
+When a newer release exists, a quiet “Update available” row appears in both the
+popover and the monitor window. **Update** downloads the release, verifies its
+checksum and signature, replaces the installed app, and reopens Metrics.
 
 The monitor window can be resized from a full-screen dashboard down to a small
 corner widget. Double-clicking its title bar or header applies the macOS
 Fill/Zoom or Minimize setting from **System Settings → Desktop & Dock**.
+
+## Updates
+
+Metrics checks the project’s latest GitHub release shortly after launch and then
+every six hours. Automatic checks can be turned off from the gear menu; **Check
+for Updates…** still works on demand.
+
+An update is only downloaded after you press the update button. The updater:
+
+1. reads the latest published release from the GitHub API,
+2. downloads `Metrics-v<version>-macOS.zip` and `SHA256SUMS.txt`,
+3. verifies the archive’s SHA-256 digest,
+4. extracts the app and verifies its bundle identifier, version and code
+   signature,
+5. hands the replacement to a small detached shell helper that waits for Metrics
+   to quit, swaps the bundle, clears the download quarantine flag and relaunches
+   the new version. If relaunch fails, the previous app is restored.
+
+The helper and the update code ship in this repository:
+[`UpdateManager.swift`](Sources/Metrics/UpdateManager.swift).
 
 ## What it measures
 
@@ -222,6 +252,7 @@ and `--popover` for the menu bar dashboard.
 | `Sources/Metrics/DashboardView.swift` | Menu bar popover |
 | `Sources/Metrics/MonitorView.swift` | Responsive monitor window |
 | `Sources/Metrics/WindowManager.swift` | Window lifecycle, activation policy and chrome |
+| `Sources/Metrics/UpdateManager.swift` | GitHub release checks, verified download and in-place update |
 | `Sources/Metrics/AppMenu.swift` | Native gear menu |
 | `Packaging/AppIcon.icon` | Icon Composer document with layered, adaptive artwork |
 | `Tools/GenerateIcon.swift` | Draws the icon layers and the `.icns` fallback |
@@ -232,10 +263,16 @@ and `--popover` for the menu bar dashboard.
 
 ## Privacy
 
-Metrics makes no network requests, collects no analytics, and stores no personal
-data. Everything it reads stays on the Mac. The only network-facing component in
-the repository is the installer, which contacts GitHub Releases to download the
-app.
+Metrics collects no analytics and stores no personal data. Everything it reads
+stays on the Mac. While automatic checks are on, the app sends an unauthenticated
+`GET` to the GitHub Releases API shortly after launch and every six hours to
+compare versions. Pressing the update button downloads the release ZIP and its
+checksum from GitHub. No metrics readings, device identifiers or usage data are
+sent.
+
+The installer also contacts GitHub Releases to download and verify the app. All
+of these requests go only to GitHub; there are no third-party services, accounts
+or tracking endpoints.
 
 ## Contributing
 
