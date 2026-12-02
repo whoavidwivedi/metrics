@@ -207,13 +207,14 @@ func drawFace(_ context: CGContext) {
 func drawMeter(_ context: CGContext) {
     let radius: CGFloat = 215
     let lineWidth: CGFloat = 58
-    // The ring uses the same tile gradients as the dashboard: azure CPU,
-    // periwinkle memory, teal disk and warm thermal amber.
+    // One anodized blue, graded around the ring from ice to cobalt. Keeping
+    // the palette analogous gives the icon a calmer, more instrument-like
+    // feel than four unrelated data colors.
     let segments: [(CGFloat, CGFloat, CGColor, CGColor)] = [
-        (135, 76.5, color(0x4CA1F8), color(0x3E8DE6)),
-        (64.5, 6.0, color(0x7C7AFF), color(0x5B57E6)),
-        (-6.0, -64.5, color(0x35C2D6), color(0x1BA7B8)),
-        (-76.5, -135, color(0xF3A64B), color(0xDE862D))
+        (135, 76.5, color(0xBFD9FF), color(0x8FB8FF)),
+        (64.5, 6.0, color(0x8FB8FF), color(0x6699F5)),
+        (-6.0, -64.5, color(0x6699F5), color(0x467BDF)),
+        (-76.5, -135, color(0x467BDF), color(0x345FB8))
     ]
 
     context.setLineCap(.round)
@@ -263,8 +264,8 @@ func drawMeter(_ context: CGContext) {
     for (start, end, _, _) in segments {
         let path = arcPath(center: center, radius: radius + 17, start: start, end: end)
         context.addPath(path)
-        context.setStrokeColor(color(0xFFFFFF, 0.18))
-        context.setLineWidth(6)
+        context.setStrokeColor(color(0xFFFFFF, 0.12))
+        context.setLineWidth(5)
         context.strokePath()
     }
 
@@ -371,7 +372,7 @@ func drawNeedle(_ context: CGContext) {
         width: 32,
         height: 32
     ))
-    context.setFillColor(color(0x2E7CF6))
+    context.setFillColor(color(0x7EA9FF))
     context.fillEllipse(in: CGRect(
         x: center.x - 5.5,
         y: center.y - 5.5,

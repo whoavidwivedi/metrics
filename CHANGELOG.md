@@ -9,7 +9,7 @@ All notable changes to Metrics are documented here. The format follows
 ### Changed
 
 - Replaced the app icon with a layered Icon Composer document: a silver tile,
-  graphite instrument face, four-color metric ring and white indicator, with
+  graphite instrument face, graded blue metric ring and white indicator, with
   automatic dark and tinted renditions plus a full `.icns` fallback.
 
 ## [1.0.0] — 2026-12-01
