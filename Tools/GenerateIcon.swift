@@ -135,7 +135,7 @@ func drawFace(_ context: CGContext) {
     context.clip()
 
     let faceGradient = gradient(
-        [color(0x343840), color(0x1C1F25), color(0x0E1014)],
+        [color(0x303846), color(0x171D27), color(0x0B0F15)],
         [0, 0.48, 1]
     )
     context.drawLinearGradient(
@@ -207,34 +207,60 @@ func drawFace(_ context: CGContext) {
 func drawMeter(_ context: CGContext) {
     let radius: CGFloat = 215
     let lineWidth: CGFloat = 58
-    let segments: [(CGFloat, CGFloat, CGColor)] = [
-        (135, 76.5, color(0x2E7CF6)),   // CPU
-        (64.5, 6.0, color(0x7F77F2)),   // Memory
-        (-6.0, -64.5, color(0x1BA7B8)), // Disk
-        (-76.5, -135, color(0xEC8A2F))  // Temperature
+    // The ring uses the same tile gradients as the dashboard: azure CPU,
+    // periwinkle memory, teal disk and warm thermal amber.
+    let segments: [(CGFloat, CGFloat, CGColor, CGColor)] = [
+        (135, 76.5, color(0x4CA1F8), color(0x3E8DE6)),
+        (64.5, 6.0, color(0x7C7AFF), color(0x5B57E6)),
+        (-6.0, -64.5, color(0x35C2D6), color(0x1BA7B8)),
+        (-76.5, -135, color(0xF3A64B), color(0xDE862D))
     ]
 
     context.setLineCap(.round)
     context.setLineJoin(.round)
 
     // A restrained outer bloom lifts the colored ring off the graphite face.
-    for (start, end, segmentColor) in segments {
+    // Each segment is then filled with a top-lit gradient inside its stroke.
+    for (start, end, topColor, bottomColor) in segments {
         let path = arcPath(center: center, radius: radius, start: start, end: end)
+
         context.saveGState()
         context.setShadow(
             offset: CGSize(width: 0, height: -5),
             blur: 22,
-            color: segmentColor.copy(alpha: 0.42)!
+            color: bottomColor.copy(alpha: 0.38)!
         )
         context.addPath(path)
-        context.setStrokeColor(segmentColor)
+        context.setStrokeColor(bottomColor)
         context.setLineWidth(lineWidth)
         context.strokePath()
+        context.restoreGState()
+
+        let outline = path.copy(
+            strokingWithWidth: lineWidth,
+            lineCap: .round,
+            lineJoin: .round,
+            miterLimit: 10
+        )
+        context.saveGState()
+        context.addPath(outline)
+        context.clip()
+        let segmentGradient = gradient(
+            [topColor, bottomColor],
+            [0, 1]
+        )
+        let bounds = outline.boundingBox
+        context.drawLinearGradient(
+            segmentGradient,
+            start: CGPoint(x: 0, y: bounds.maxY),
+            end: CGPoint(x: 0, y: bounds.minY),
+            options: []
+        )
         context.restoreGState()
     }
 
     // Inset highlight along the upper edge of each segment.
-    for (start, end, _) in segments {
+    for (start, end, _, _) in segments {
         let path = arcPath(center: center, radius: radius + 17, start: start, end: end)
         context.addPath(path)
         context.setStrokeColor(color(0xFFFFFF, 0.18))
@@ -243,7 +269,7 @@ func drawMeter(_ context: CGContext) {
     }
 
     // Darker lower edge gives the ring thickness.
-    for (start, end, _) in segments {
+    for (start, end, _, _) in segments {
         let path = arcPath(center: center, radius: radius - 20, start: start, end: end)
         context.addPath(path)
         context.setStrokeColor(color(0x000000, 0.18))
